@@ -1,0 +1,188 @@
+:root {
+  --brand: #111827;
+  --brand-2: #0ea5e9;
+  --app-bg: #f8fafc;
+  --app-text: #0f172a;
+  --app-muted: #64748b;
+  --surface: rgba(255, 255, 255, 0.82);
+  --surface-strong: rgba(255, 255, 255, 0.9);
+  --app-border: rgba(15, 23, 42, 0.12);
+  --app-hover: rgba(14, 165, 233, 0.12);
+  --app-shadow: 0 10px 45px rgba(15, 23, 42, 0.08);
+}
+
+.dark {
+  --app-bg: #0b1221;
+  --app-text: #e5e7eb;
+  --app-muted: #94a3b8;
+  --surface: rgba(15, 23, 42, 0.82);
+  --surface-strong: rgba(15, 23, 42, 0.9);
+  --app-border: rgba(148, 163, 184, 0.2);
+  --app-hover: rgba(14, 165, 233, 0.2);
+  --app-shadow: 0 10px 45px rgba(0, 0, 0, 0.4);
+}
+
+.auth-bg,
+.app-shell {
+  position: relative;
+  min-height: 100vh;
+  color: var(--app-text);
+  background: radial-gradient(circle at 10% 20%, rgba(14, 165, 233, 0.25), transparent 30%),
+    radial-gradient(circle at 90% 30%, rgba(99, 102, 241, 0.2), transparent 25%),
+    radial-gradient(circle at 30% 80%, rgba(16, 185, 129, 0.25), transparent 35%),
+    var(--app-bg);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.dark .auth-bg,
+.dark .app-shell {
+  background: radial-gradient(circle at 10% 20%, rgba(14, 165, 233, 0.12), transparent 30%),
+    radial-gradient(circle at 90% 30%, rgba(99, 102, 241, 0.1), transparent 25%),
+    radial-gradient(circle at 30% 80%, rgba(16, 185, 129, 0.12), transparent 35%),
+    var(--app-bg);
+}
+
+.auth-bg::after,
+.app-shell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  backdrop-filter: blur(40px);
+}
+
+.auth-bg > *,
+.app-shell > * {
+  position: relative;
+  z-index: 1;
+}
+
+.auth-card,
+.app-surface {
+  position: relative;
+  backdrop-filter: blur(10px);
+  background: var(--surface);
+  border: 1px solid var(--app-border);
+  box-shadow: var(--app-shadow);
+}
+
+.app-sidebar,
+.app-header {
+  background: var(--surface-strong);
+  border: 1px solid var(--app-border);
+  backdrop-filter: blur(10px);
+}
+
+.app-muted {
+  color: var(--app-muted);
+}
+
+.app-nav-link {
+  border: 1px solid transparent;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.app-nav-link:hover {
+  background: var(--app-hover);
+}
+
+.app-nav-link-active {
+  border-color: var(--app-border);
+  background: var(--app-hover);
+}
+
+.app-outline-btn {
+  border: 1px solid var(--app-border);
+  background: transparent;
+  color: var(--app-text);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.app-outline-btn:hover {
+  background: var(--app-hover);
+}
+
+.app-danger-btn {
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: #b91c1c;
+  background: rgba(239, 68, 68, 0.08);
+}
+
+.dark .app-danger-btn {
+  color: #fecaca;
+  background: rgba(127, 29, 29, 0.35);
+  border-color: rgba(248, 113, 113, 0.35);
+}
+
+.auth-card h1 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.brand-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--brand), var(--brand-2));
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+input,
+select,
+textarea {
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--brand-2);
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.2);
+  outline: none;
+}
+
+.primary-btn {
+  border: none;
+  background: linear-gradient(135deg, var(--brand), var(--brand-2));
+  color: #fff;
+  font-weight: 600;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.primary-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 25px rgba(14, 165, 233, 0.25);
+}
+
+.primary-btn:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.primary-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Bridge existing Tailwind utility classes to the app theme tokens. */
+.border-gray-200,
+.dark .dark\:border-gray-700 {
+  border-color: var(--app-border);
+}
+
+.border-gray-100,
+.dark .dark\:border-gray-800 {
+  border-color: color-mix(in srgb, var(--app-border) 75%, transparent);
+}
+
+.divide-gray-100 > :not([hidden]) ~ :not([hidden]),
+.dark .dark\:divide-gray-800 > :not([hidden]) ~ :not([hidden]) {
+  border-color: color-mix(in srgb, var(--app-border) 75%, transparent);
+}
